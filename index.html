@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>木山社長の Claude Code に入れるスキル一覧｜株式会社コミクス</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #221714;
+        --blue: #0068b6;
+        --red: #fb4113;
+        --green: #12775a;
+        --paper: #ffffff;
+        --wash: #eef5fb;
+        --line: #d5dce3;
+        --mute: #5b5552;
+        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+        --sans:
+          "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+          Meiryo, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 18px;
+        line-height: 1.85;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--blue);
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* ヒーロー */
+      .hero {
+        background: var(--ink);
+        color: #fff;
+        padding: 72px 0 64px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -270px;
+        top: -200px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        border: 64px solid var(--blue);
+        opacity: 0.9;
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 1;
+      }
+      .from {
+        font-size: 17px;
+        letter-spacing: 0.08em;
+        color: #c9d6e2;
+        margin: 0 0 28px;
+      }
+      .hero h1 {
+        font-size: clamp(32px, 4.6vw, 56px);
+        line-height: 1.32;
+        font-weight: 900;
+        margin: 0 0 28px;
+        letter-spacing: 0.01em;
+      }
+      .nb {
+        display: inline-block;
+      }
+      @media (max-width: 800px) {
+        br.pc {
+          display: none;
+        }
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: #fff;
+        background: linear-gradient(transparent 62%, var(--red) 62%);
+      }
+      .lead {
+        font-size: 19px;
+        max-width: 38em;
+        color: #e8edf2;
+        margin: 0 0 36px;
+      }
+      .prompt {
+        font-family: var(--mono);
+        font-size: 17px;
+        background: #120b09;
+        border: 1px solid #4a3f3b;
+        border-radius: 8px;
+        padding: 18px 22px;
+        max-width: 44em;
+        color: #e8edf2;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .prompt b {
+        color: #7fc4f5;
+        font-weight: 700;
+      }
+      .prompt .cur {
+        display: inline-block;
+        width: 10px;
+        height: 1.1em;
+        background: var(--red);
+        vertical-align: -3px;
+        margin-left: 6px;
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .prompt .cur {
+          animation: none;
+        }
+      }
+
+      /* 節 */
+      section {
+        padding: 64px 0;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font-size: clamp(26px, 3.4vw, 36px);
+        font-weight: 900;
+        line-height: 1.4;
+        margin: 0 0 14px;
+      }
+      .sub {
+        color: var(--mute);
+        margin: 0 0 32px;
+        max-width: 40em;
+      }
+
+      /* 前提 */
+      .now {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .now div {
+        background: var(--wash);
+        border-radius: 10px;
+        padding: 22px 24px;
+      }
+      .now h3 {
+        font-size: 19px;
+        margin: 0 0 8px;
+        font-weight: 900;
+        color: var(--blue);
+      }
+      .now p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+
+      /* 絞り込み */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(6px);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .bar .wrap {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .bar span.lab {
+        font-size: 17px;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+      .bar button {
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        border: 2px solid var(--ink);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 6px 20px;
+        cursor: pointer;
+      }
+      .bar button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .bar button:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .bar .count {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 17px;
+        color: var(--mute);
+      }
+
+      /* 歩 */
+      .step {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        gap: 0 36px;
+        padding: 56px 0;
+      }
+      .step + .step {
+        border-top: 1px solid var(--line);
+      }
+      .step .mark .n {
+        position: sticky;
+        top: 86px;
+        display: block;
+      }
+      .step .mark .big {
+        font-size: 44px;
+        font-weight: 900;
+        line-height: 1.1;
+        display: block;
+      }
+      .step .mark .cap {
+        font-size: 17px;
+        color: var(--mute);
+        line-height: 1.6;
+        display: block;
+        margin-top: 10px;
+      }
+      .s1 .big {
+        color: var(--red);
+      }
+      .s2 .big {
+        color: var(--blue);
+      }
+      .s3 .big {
+        color: var(--ink);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 22px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .row .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+      }
+      .row .ja {
+        font-size: 22px;
+        font-weight: 900;
+        line-height: 1.5;
+        margin-right: 4px;
+      }
+      .cmd {
+        font-family: var(--mono);
+        font-size: 17px;
+        font-weight: 700;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 5px;
+        padding: 1px 9px;
+        white-space: nowrap;
+      }
+      .row p {
+        margin: 0;
+        font-size: 18px;
+      }
+      .row p.use {
+        padding-left: 16px;
+        border-left: 4px solid var(--wash);
+      }
+      .row p.use b {
+        color: var(--blue);
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+        align-items: center;
+      }
+      .fx {
+        font-size: 17px;
+        font-weight: 700;
+        border-radius: 4px;
+        padding: 0 10px;
+        color: #fff;
+      }
+      .fx.sales {
+        background: var(--red);
+      }
+      .fx.prod {
+        background: var(--blue);
+      }
+      .fx.cost {
+        background: var(--green);
+      }
+      .port,
+      .seen {
+        font-size: 17px;
+        border-radius: 4px;
+        padding: 0 10px;
+      }
+      .port {
+        color: var(--mute);
+        border: 1px solid var(--line);
+      }
+      .seen {
+        color: var(--blue);
+        border: 1px solid var(--blue);
+        font-weight: 700;
+      }
+      .row[hidden] {
+        display: none;
+      }
+      .empty {
+        color: var(--mute);
+        padding: 18px 0;
+        margin: 0;
+      }
+
+      /* 印の読み方 */
+      .key {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .key div {
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 20px 22px;
+      }
+      .key h3 {
+        margin: 0 0 6px;
+        font-size: 19px;
+        font-weight: 900;
+      }
+      .key p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+      ul.plain {
+        margin: 0;
+        padding-left: 1.3em;
+        max-width: 44em;
+      }
+      ul.plain li {
+        margin-bottom: 12px;
+      }
+      footer {
+        background: var(--ink);
+        color: #c9d6e2;
+        padding: 36px 0;
+        font-size: 17px;
+      }
+      footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 800px) {
+        body {
+          font-size: 17px;
+        }
+        .wrap {
+          padding: 0 20px;
+        }
+        .hero {
+          padding: 52px 0 48px;
+        }
+        .hero::after {
+          width: 240px;
+          height: 240px;
+          border-width: 40px;
+          right: -130px;
+          top: -130px;
+        }
+        .now,
+        .key {
+          grid-template-columns: 1fr;
+        }
+        .step {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          padding: 40px 0;
+        }
+        .step .mark .n {
+          position: static;
+        }
+        .step .mark .big {
+          font-size: 36px;
+          display: inline;
+          margin-right: 12px;
+        }
+        .step .mark .big {
+          display: block;
+        }
+        .bar .lab {
+          display: none;
+        }
+        .bar .count {
+          margin-left: 0;
+          width: 100%;
+          line-height: 1.3;
+        }
+        .bar button {
+          padding: 5px 15px;
+        }
+        .row .ja {
+          font-size: 20px;
+          width: 100%;
+        }
+        .row p {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="from">
+          <span class="nb">株式会社コミクス 鈴木章裕 →</span>
+          <span class="nb">ヒトツメ株式会社 木山和英 社長</span>
+        </p>
+        <h1>
+          <span class="nb">木山社長の</span>
+          <span class="nb">Claude Code に</span><span class="nb">入れる、</span
+          ><br class="pc" /><span class="nb"><em>一歩目</em>からの</span
+          ><span class="nb">スキル一覧</span>
+        </h1>
+        <p class="lead">
+          鈴木が毎日使っているスキルの中から、人材紹介・エージェント支援・採用コンサルティングの仕事に当てはめて、売上・生産性・コストのどれかに効くものだけを選びました。入れる順番で三つに分けています。
+        </p>
+        <div class="prompt" aria-label="スキルの呼び出し例">
+          <b>&gt;</b> /cda 明日お会いする求人企業のURL<span class="cur"></span>
+        </div>
+      </div>
+    </header>
+
+    <section id="now">
+      <div class="wrap">
+        <h2>選ぶときに置いた前提</h2>
+        <p class="sub">
+          御社のサイトと、顧問の定例でうかがったお話をもとにしています。
+        </p>
+        <div class="now" id="nowGrid"></div>
+      </div>
+    </section>
+
+    <div class="bar" id="bar">
+      <div class="wrap">
+        <span class="lab">効くところで絞る</span>
+        <button type="button" data-f="all" aria-pressed="true">すべて</button>
+        <button type="button" data-f="sales" aria-pressed="false">売上</button>
+        <button type="button" data-f="prod" aria-pressed="false">生産性</button>
+        <button type="button" data-f="cost" aria-pressed="false">コスト</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+
+    <main>
+      <div class="wrap" id="steps"></div>
+    </main>
+
+    <section id="key">
+      <div class="wrap">
+        <h2>「入れ方」の印の読み方</h2>
+        <p class="sub">
+          スキルは鈴木の環境に合わせて書いてあるので、物によって手を入れる量が違います。
+        </p>
+        <div class="key">
+          <div>
+            <h3>そのまま</h3>
+            <p>
+              フォルダを置けば動きます。宛先や社名に触れていないスキルです。
+            </p>
+          </div>
+          <div>
+            <h3>固定値を差し替え</h3>
+            <p>
+              連絡先・保存先・署名・データベースの番号など、決まった値を御社のものに書き換えます。
+            </p>
+          </div>
+          <div>
+            <h3>型を借りて作り直す</h3>
+            <p>
+              コミクスの商品や料金が中に入っています。章立てと手順だけを借り、中身は御社の事業で書きます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="wrap">
+        <h2>入れる前に決めておくこと</h2>
+        <ul class="plain" id="careList"></ul>
+      </div>
+    </section>
+
+    <section id="out">
+      <div class="wrap">
+        <h2>今回は外したもの</h2>
+        <p class="sub">
+          持っているスキルのうち、次のものは御社に入れても効かないと見て一覧から外しました。
+        </p>
+        <ul class="plain">
+          <li>
+            コミクスの商品だけを売るための提案資料（生成AI活用顧問、CEO AI
+            Bootcamp、営業支援顧問、教育機関向けの各資料）。型は「提案書の型」に含めています。
+          </li>
+          <li>
+            鈴木の環境の点検・保守だけに使うもの（構成の総点検、索引の再生成、常駐ツールの復旧、Windows
+            の不具合対応など）。
+          </li>
+          <li>
+            コミクス独自のキャラクターや鈴木本人の声を使うもの（マンガ型アイキャッチ、キャラクター設定画、本人の声での読み上げ）。
+          </li>
+          <li>
+            note
+            の投稿後の細かな後処理（目次・ハッシュタグ・関連記事の差し込み）。note
+            を始めて本数が増えてから足せば足ります。
+          </li>
+          <li>すでに止めている、または保管に回したスキル。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p>2026年12月9日 作成　株式会社コミクス 代表取締役 鈴木章裕</p>
+        <p>© 株式会社コミクス</p>
+      </div>
+    </footer>
+
+    <script>
+      const NOW = [
+        [
+          "事業",
+          "人材紹介、エージェント支援、採用コンサルティングの三本。学生向けにはシュトキャリ、シュトテック、イッポスを運営。",
+        ],
+        [
+          "いまの使い方",
+          "木山社長ご自身が Claude Code を使い、提案書づくりに活用中。予定表との連携、ルーティンの自動実行、スマホからの操作までは設定済み。",
+        ],
+        [
+          "情報の置き場所",
+          "業務の中心は kintone。個人情報が多いので、つなぐ範囲は権限を絞ってから決める。",
+        ],
+        [
+          "選んだ基準",
+          "作る物を増やさない。企業への提案、学生との接点、社内の段取りのどれかに直接効くものだけを残す。",
+        ],
+      ];
+      const CARE = [
+        "一度に入れるのは二つか三つまで。入れたら2週間使い、残すか外すかを決めてから次へ進みます。作る物が増えるほど、手入れの時間も増えるためです。",
+        "学生・求職者の個人情報をスキルに渡すかどうか。渡さない前提なら、求人企業の公開情報と商談メモだけで動くスキルから入れます。一歩目はすべてその範囲で動きます。",
+        "連絡と記録の置き場所。鈴木の環境は Chatwork・Gmail・Notion・Zoom が前提なので、kintone など御社の道具に読み替える箇所が出ます。",
+        "外へ出す手前で止める線。送信・投稿・公開は人が押す、という作りを鈴木の環境でも守っています。御社でも同じ線を引くことをお勧めします。",
+        "メンバーへ配る順番。スキルはフォルダ一つで完結するので、木山社長の環境で確かめたものを、そのままメンバーの環境へ置けます。",
+      ];
+      const PORT = {
+        a: "そのまま",
+        b: "固定値を差し替え",
+        c: "型を借りて作り直す",
+      };
+      const FX = { sales: "売上", prod: "生産性", cost: "コスト" };
+      const STEPS = [
+        { n: "一歩目", cls: "s1", cap: "社長の手元で、今週から効くもの" },
+        { n: "二歩目", cls: "s2", cap: "営業と発信を、積み上がる形にするもの" },
+        { n: "三歩目", cls: "s3", cap: "社員と経営の数字に広げるもの" },
+      ];
+      const SKILLS = [
+        // ---- 一歩目
+        {
+          s: 0,
+          ja: "提案書の型",
+          cmd: ["comix-ai-proposal-builder", "/g"],
+          fx: ["sales", "prod"],
+          port: "c",
+          seen: 1,
+          what: "社名と課題を渡すと、章立ての決まった提案書を作り、見た目の点検まで行います。",
+          use: "中身を御社の三事業に書き換え、「採用支援の提案書」を毎回同じ品質で出す。いま Claude で作っている提案書を、手順ごと固定できます。",
+        },
+        {
+          s: 0,
+          ja: "商談前の企業リサーチ",
+          cmd: ["client-research"],
+          fx: ["sales", "prod"],
+          port: "a",
+          what: "会社のURLを渡すと、事業・直近の動き・採用の状況を1枚にまとめます。5分で終わる軽い調べものです。",
+          use: "初めて会う求人企業の前に回す。担当者ごとの下調べの差がなくなります。",
+        },
+        {
+          s: 0,
+          ja: "企業の深掘り分析",
+          cmd: ["company-deep-analyzer", "/cda"],
+          fx: ["sales"],
+          port: "a",
+          what: "業績・評判・お金の流れ・組織の4つの面から会社を調べ、資料にまとめます。採用の評判も対象です。",
+          use: "採用コンサルティングの課題分析の下地に。学生へ薦める前に、その会社の評判を確かめる用途にも合います。",
+        },
+        {
+          s: 0,
+          ja: "資料づくりと見た目の底上げ",
+          cmd: [
+            "pptx-generator",
+            "pptx-visibility-fixer",
+            "codex-gpt-image-pptx",
+            "/bisd",
+          ],
+          fx: ["prod", "cost"],
+          port: "a",
+          seen: 1,
+          what: "スライドを自動で組み、文字の大きさや崩れを画像にして点検します。お手本の資料を読ませて、そのデザインの型で新しい資料を作ることもできます。",
+          use: "資料のデザインが似通う、という点への答えです。資料作成のために別の有料ツールへ払う分も、Claude Code の中に寄せられます。",
+        },
+        {
+          s: 0,
+          ja: "商談の記録と後処理",
+          cmd: ["meeting-minutes", "/MM", "meeting-aftercare", "/ma"],
+          fx: ["prod", "sales"],
+          port: "b",
+          what: "録画の文字起こしから議事録を作り、質問と答えの整理、次の行動、お礼文の下書きまでを一度に済ませます。",
+          use: "求人企業との打合せのあと、求人の条件や宿題を取りこぼさない。お礼が当日のうちに出せます。",
+        },
+        {
+          s: 0,
+          ja: "朝の段取り",
+          cmd: ["morning-routine", "morning-directive", "/today"],
+          fx: ["prod"],
+          port: "b",
+          what: "メール・チャット・当日の予定をまとめて読み、今日やること・後回し・確認することに仕分けます。",
+          use: "予定表はもうつながっているので、Chatwork とメールの未読を足す形で入れます。いま動かしているルーティンの一つに加えるだけです。",
+        },
+        {
+          s: 0,
+          ja: "業務のAI仕分け",
+          cmd: ["business-automation-triage", "/bat"],
+          fx: ["cost", "sales"],
+          port: "a",
+          seen: 1,
+          what: "会社の業務を「AIに任せる・人がやる・一緒にやる」に分け、効果と難しさで優先順位をつけます。",
+          use: "棚卸しの表を一から埋める代わりに、たたき台を先に出して直す進め方にできます。お取引先への採用コンサルティングで「採る前に仕分ける」提案にも使えます。",
+        },
+        {
+          s: 0,
+          ja: "自分の手順をスキルにする",
+          cmd: ["skillify", "prompt-to-skill", "skill-builder"],
+          fx: ["prod"],
+          port: "a",
+          what: "いま終えた作業や、うまくいった指示文を、次から一言で呼べるスキルに変えます。",
+          use: "このページのスキルを御社向けに書き換える作業そのものに使います。最初に入れておくと後が速くなります。",
+        },
+        {
+          s: 0,
+          ja: "設定とスキルの控えを取る",
+          cmd: ["github-auto-sync"],
+          fx: ["cost", "prod"],
+          port: "b",
+          seen: 1,
+          what: "Claude Code の設定・スキル・指示文を、変更のたびに自動で保管先へ写します。",
+          use: "PC の故障や買い替えで作り直しになるのを防ぎます。作ったものが増える前に入れておく保険です。",
+        },
+
+        // ---- 二歩目
+        {
+          s: 1,
+          ja: "決裁者に合わせた提案の仮説",
+          cmd: ["persona-proposal-generator"],
+          fx: ["sales"],
+          port: "a",
+          what: "会社のURLと決裁者のお名前から、その方が気にする点と、刺さる提案の仮説を出します。",
+          use: "社長や人事責任者に会う前に、話の入口を三つほど用意しておく。",
+        },
+        {
+          s: 1,
+          ja: "「この会社に何を支援できるか」の1ページ",
+          cmd: ["ai-support-page", "/asp"],
+          fx: ["sales"],
+          port: "c",
+          what: "先方のサイトと事前の聞き取りから、支援できることを1ページにまとめ、URLにします。初回の面談で画面に映して使います。",
+          use: "「御社の採用に、うちは何ができるか」を面談の前に形にしておく。提携先のサービスの組み合わせも載せられます。",
+        },
+        {
+          s: 1,
+          ja: "既存のお客様への次の提案",
+          cmd: [
+            "client-next-proposal-page",
+            "/more",
+            "proposal-reason-page",
+            "/why",
+          ],
+          fx: ["sales"],
+          port: "c",
+          what: "これまでの打合せの記録から、次に提案できることを根拠つきでページにまとめます。",
+          use: "人材紹介だけのお取引先に、採用コンサルティングを広げるときの資料に。",
+        },
+        {
+          s: 1,
+          ja: "商談後のフォロー一式",
+          cmd: ["sales-pipeline", "meeting-pipeline", "/GI"],
+          fx: ["sales", "prod"],
+          port: "b",
+          what: "議事録から、フォローの文面、提案書の下書き、発信のネタまでを続けて作ります。",
+          use: "面談から次の連絡までの日数を縮める。送る前で止まるので、中身は人が確かめます。",
+        },
+        {
+          s: 1,
+          ja: "議事録から追加の案件を拾う",
+          cmd: ["deal-extractor-from-minutes", "/dl"],
+          fx: ["sales"],
+          port: "b",
+          what: "過去の議事録を読み返し、相手が口にした困りごとから提案の種を抜き出します。",
+          use: "「来期は中途も考えている」のような一言を、数か月後に取りに行けるようにする。",
+        },
+        {
+          s: 1,
+          ja: "勝ちと負けの型を出す",
+          cmd: ["sales-win-pattern-analyzer", "/win-patterns"],
+          fx: ["sales"],
+          port: "b",
+          what: "商談の記録を横に並べ、受注した商談と失注した商談の違いを抜き出し、商談前の確認表にします。",
+          use: "木山社長の経験則を、新しい担当者が使える形にする。",
+        },
+        {
+          s: 1,
+          ja: "提案の進み具合と勝率",
+          cmd: ["proposal-tracker"],
+          fx: ["sales"],
+          port: "c",
+          what: "出した提案を段階ごとに記録し、月ごとの勝率を出します。",
+          use: "記録先を kintone の項目に合わせて作り直します。",
+        },
+        {
+          s: 1,
+          ja: "返信漏れの確認",
+          cmd: ["chatwork-checker", "/ct", "gmail-checker", "/gm"],
+          fx: ["prod", "sales"],
+          port: "b",
+          what: "Chatwork やメールを読み、返していないものを一覧にします。",
+          use: "求人企業とのやり取りで、返し忘れがそのまま機会の損になるのを防ぎます。",
+        },
+        {
+          s: 1,
+          ja: "AI検索で見つけてもらう対策",
+          cmd: ["llmo-optimizer", "/llmo"],
+          fx: ["sales"],
+          port: "a",
+          seen: 1,
+          what: "サイトのURLを渡すと、AIの検索に引用されやすいかを100点満点で診断し、直すためのファイル一式を作ります。",
+          use: "シュトキャリ、シュトテック、イッポスに。就活生がAIに「おすすめの就活エージェント」を尋ねたときに名前が出る状態を目指します。",
+        },
+        {
+          s: 1,
+          ja: "プレスリリースのまとめ作り",
+          cmd: ["pr-times-release-batch"],
+          fx: ["sales"],
+          port: "b",
+          seen: 1,
+          what: "一つの材料から切り口を変えたリリースを複数本作り、入稿欄の字数に合わせて整えます。",
+          use: "サービスの節目や実績を、決まった間隔で出す仕事に変える。未確定の数字は【要差し替え】で止まります。",
+        },
+        {
+          s: 1,
+          ja: "記事づくり",
+          cmd: ["note-article-template", "article-writer", "/nvd"],
+          fx: ["sales"],
+          port: "b",
+          seen: 1,
+          what: "テーマ1行から、図解入りの長い記事を下書きまで作ります。公開は人が押します。",
+          use: "就活生向けのコラムや、企業向けの採用ノウハウ記事に。文体と署名を御社のものに替えて使います。",
+        },
+        {
+          s: 1,
+          ja: "X の投稿づくりと予約",
+          cmd: ["x-post-generator", "typefully-scheduler", "x-analytics"],
+          fx: ["sales"],
+          port: "b",
+          what: "投稿文を作り、予約し、反応を集計します。",
+          use: "イッポスのアカウントの運用を、週にまとめて1回の作業にする。",
+        },
+        {
+          s: 1,
+          ja: "文章のAIっぽさを抜く",
+          cmd: ["ai-tone-remover"],
+          fx: ["sales", "prod"],
+          port: "a",
+          what: "AIが書いた文章の決まり文句や不自然な言い回しを直します。",
+          use: "求人票、企業への案内文、学生への案内文。読む人が「機械が書いた」と感じると反応が落ちる文面に効きます。",
+        },
+        {
+          s: 1,
+          ja: "告知画像と図解",
+          cmd: ["promo-visual-builder", "/pv", "diagram-generator"],
+          fx: ["sales", "prod"],
+          port: "b",
+          what: "セミナー告知やSNS用の画像、説明用の図解を作ります。日本語の文字は崩れない方式です。",
+          use: "説明会やイベントの告知、Instagram の投稿画像。色と書体を御社のものに替えます。",
+        },
+        {
+          s: 1,
+          ja: "保存される10枚スライド",
+          cmd: ["mini-edu-slides"],
+          fx: ["sales"],
+          port: "b",
+          what: "テーマ1行から、10枚組みの教材スライドを画像とPowerPointで作ります。",
+          use: "「面接でよく聞かれる質問10」のような就活生向けの教材や、企業に渡す採用ノウハウの資料に。",
+        },
+        {
+          s: 1,
+          ja: "資料をURLにして渡す",
+          cmd: ["frontend-design", "github-pages-publish", "/pages"],
+          fx: ["prod", "sales"],
+          port: "b",
+          what: "資料をウェブのページとして作り、URLにして公開し、届いているかまで確かめます。このページもこの手順で作っています。",
+          use: "添付ファイルの代わりにURLを送る。スマホで開けて、直したらすぐ反映されます。",
+        },
+
+        // ---- 三歩目
+        {
+          s: 2,
+          ja: "経営の数字を1枚で見る",
+          cmd: ["biz-cockpit", "weekly-review", "/weekly"],
+          fx: ["prod", "cost"],
+          port: "c",
+          seen: 1,
+          what: "商談・受注・提案の記録から、何が成果につながったかを週ごとにまとめます。",
+          use: "数字の出どころを kintone に替えて作り直します。定例でお見せしている経営ダッシュボードの土台です。",
+        },
+        {
+          s: 2,
+          ja: "研修教材づくり",
+          cmd: ["training-material"],
+          fx: ["prod", "cost"],
+          port: "a",
+          what: "教えたい内容から、スライドと講師用の台本を作ります。",
+          use: "新しく入る営業担当やインターン生の立ち上げに。教える側の時間が減ります。",
+        },
+        {
+          s: 2,
+          ja: "社員への Claude Code 説明資料",
+          cmd: ["claude-config-onboarding-pptx"],
+          fx: ["prod"],
+          port: "a",
+          what: "いまの設定を読み取り、スキル・連携・安全の面から説明する資料を作ります。",
+          use: "木山社長の使い方をメンバーへ広げるときの最初の説明に。",
+        },
+        {
+          s: 2,
+          ja: "1on1 の準備と成長の記録",
+          cmd: ["one-on-one-prep", "member-growth-tracker"],
+          fx: ["prod"],
+          port: "b",
+          what: "面談の前に話す材料をまとめ、終わったあとの記録を積み上げます。",
+          use: "メンバーごとの前回の約束を、毎回思い出すところから始めずに済みます。",
+        },
+        {
+          s: 2,
+          ja: "専門家との壁打ち",
+          cmd: [
+            "expert-roundtable",
+            "/experts",
+            "strategy-advisor",
+            "finance-advisor",
+            "marketing-advisor",
+            "pr-advisor",
+          ],
+          fx: ["prod"],
+          port: "a",
+          what: "戦略・財務・マーケティング・広報の専門家の人格に、計画や迷いをぶつけて意見をもらいます。助言までで、決めるのは人です。",
+          use: "新しいサービスを出すか、続けるか、やめるかを考えるときの相手に。",
+        },
+        {
+          s: 2,
+          ja: "社長ご本人のAI",
+          cmd: ["suzuki-ceo-ai"],
+          fx: ["prod"],
+          port: "c",
+          what: "本人の考え方と言葉づかいを書き出した資料をもとに、本人として質問に答えます。外に出す文章は下書きで止まります。",
+          use: "木山社長の判断基準を書き出して作り直す。メンバーが「社長ならどう答えるか」を先に確かめられます。",
+        },
+        {
+          s: 2,
+          ja: "繰り返している作業を見つける",
+          cmd: ["session-index-analyzer", "/si"],
+          fx: ["prod", "cost"],
+          port: "a",
+          what: "Claude Code の利用記録を読み、何度も同じことを頼んでいる作業を抜き出して、スキルにする候補を出します。",
+          use: "数か月使ったあとに回す。次に作るべきスキルが、思いつきではなく記録から決まります。",
+        },
+        {
+          s: 2,
+          ja: "AIの費用と使っていない資産の点検",
+          cmd: ["asset-pl-audit", "model-role-audit", "/cost-report"],
+          fx: ["cost"],
+          port: "b",
+          seen: 1,
+          what: "作ったスキルが成果に結びついているか、高いモデルを軽い作業に使っていないか、月の費用はいくらかを調べます。",
+          use: "お渡しした3層の設定資料どおりに動いているかを確かめる道具です。重い作業だけ上位のモデルに回す配分に直すと、費用が下がります。",
+        },
+        {
+          s: 2,
+          ja: "説明動画とショート動画",
+          cmd: [
+            "explainer-video-pipeline",
+            "/ev",
+            "kirinuki-shorts",
+            "/kirinuki",
+            "motion-intro-video",
+            "/miv",
+          ],
+          fx: ["sales"],
+          port: "b",
+          what: "写真1枚とテーマから数分の説明動画を作る、長い動画から縦型の短い動画を切り出す、15秒の紹介動画を作る、の三つです。",
+          use: "サービス紹介や就活生向けの短い動画に。投稿は人が行います。",
+        },
+        {
+          s: 2,
+          ja: "LINE の返信の下書き",
+          cmd: ["line-reply-draft", "/lr"],
+          fx: ["prod"],
+          port: "b",
+          what: "PC版の LINE にたまった未返信に、返事の下書きを入力欄へ入れます。送るのは本人です。",
+          use: "社長個人の LINE のやり取り向けです。学生との公式アカウントのやり取りには使えません。",
+        },
+        {
+          s: 2,
+          ja: "ウェブの情報集め",
+          cmd: ["web-scraper", "news-research"],
+          fx: ["prod"],
+          port: "a",
+          what: "指定したサイトの情報を集めて表にする、業界のニュースをまとめる、の二つです。",
+          use: "公開されている企業情報や採用市場の動きを、毎回手で調べずに済ませる。集める先の利用規約は先に確かめます。",
+        },
+        {
+          s: 2,
+          ja: "最新の使い方を取り込む",
+          cmd: [
+            "claude-code-best-practices-scout",
+            "/bp-scout",
+            "transcript-search",
+          ],
+          fx: ["prod"],
+          port: "a",
+          what: "Claude Code の新しい使い方を調べて自分の環境に足す、過去の会話を言葉で探す、の二つです。",
+          use: "環境を古くしないための保守。月に一度で足ります。",
+        },
+      ];
+
+      const esc = (s) =>
+        s.replace(
+          /[&<>]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c],
+        );
+      document.getElementById("nowGrid").innerHTML = NOW.map(
+        ([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`,
+      ).join("");
+      document.getElementById("careList").innerHTML = CARE.map(
+        (t) => `<li>${esc(t)}</li>`,
+      ).join("");
+      document.getElementById("steps").innerHTML = STEPS.map(
+        (st, i) => `
+  <div class="step ${st.cls}" id="step${i + 1}">
+    <div class="mark"><span class="n"><span class="big">${st.n}</span><span class="cap">${st.cap}</span></span></div>
+    <div class="rows">
+      ${SKILLS.filter((k) => k.s === i)
+        .map(
+          (k) => `
+      <article class="row" data-fx="${k.fx.join(" ")}">
+        <div class="head"><span class="ja">${esc(k.ja)}</span>${k.cmd.map((c) => `<code class="cmd">${esc(c)}</code>`).join("")}</div>
+        <p>${esc(k.what)}</p>
+        <p class="use"><b>御社では</b>　${esc(k.use)}</p>
+        <div class="tags">${k.fx.map((f) => `<span class="fx ${f}">${FX[f]}</span>`).join("")}<span class="port">入れ方：${PORT[k.port]}</span>${k.seen ? `<span class="seen">定例でご紹介済み</span>` : ""}</div>
+      </article>`,
+        )
+        .join("")}
+      <p class="empty" hidden>この絞り込みに当てはまるスキルは、この段にはありません。</p>
+    </div>
+  </div>`,
+      ).join("");
+
+      const rows = [...document.querySelectorAll(".row")];
+      const count = document.getElementById("count");
+      function apply(f) {
+        let n = 0;
+        rows.forEach((r) => {
+          const on = f === "all" || r.dataset.fx.split(" ").includes(f);
+          r.hidden = !on;
+          if (on) n++;
+        });
+        document.querySelectorAll(".rows").forEach((box) => {
+          box.querySelector(".empty").hidden =
+            box.querySelectorAll(".row:not([hidden])").length > 0;
+        });
+        count.textContent = `${n}件を表示 / 全${rows.length}件`;
+        document
+          .querySelectorAll("#bar button")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.f === f)),
+          );
+      }
+      document.getElementById("bar").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) apply(b.dataset.f);
+      });
+      apply("all");
+    </script>
+  </body>
+</html>
